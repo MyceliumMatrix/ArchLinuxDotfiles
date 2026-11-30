@@ -1,0 +1,168 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 38,
+    "margin-top": 8,
+    "margin-left": 12,
+    "margin-right": 12,
+    "spacing": 8,
+
+    // Modules Layout
+    "modules-left": [
+        "hyprland/workspaces",
+        "hyprland/window",
+        "custom/temps",
+        "custom/fan"
+    ],
+    "modules-center": [
+        "clock",
+        "custom/privacy"
+    ],
+    "modules-right": [
+        "backlight",
+        "pulseaudio",
+        "network",
+        "cpu",
+        "memory",
+        "battery",
+        "tray"
+    ],
+
+    // Workspaces Configuration
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "active-only": false,
+        "format": "{icon}",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "urgent": "󰗖",
+            "focused": "󰮯",
+            "default": "󰧞"
+        },
+        "persistent-workspaces": {
+            "*": 5
+        }
+    },
+
+    // Active Window Title
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 40,
+        "separate-outputs": true
+    },
+
+    "custom/temps": {
+    "exec": "~/.config/waybar/scripts/temps.sh",
+    "return-type": "json",
+    "interval": 3,
+    "format": "{}",
+    "tooltip": true
+  },
+
+  "custom/fan": {
+    "exec": "~/.config/waybar/scripts/legion-fan.sh",
+    "on-click": "~/.config/waybar/scripts/legion-fan.sh toggle-mode && pkill -RTMIN+8 waybar",
+    "on-scroll-up": "~/.config/waybar/scripts/legion-fan.sh step-up && pkill -RTMIN+8 waybar",
+    "on-scroll-down": "~/.config/waybar/scripts/legion-fan.sh step-down && pkill -RTMIN+8 waybar",
+    "interval": 3,
+    "signal": 8,
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": true
+},
+
+    // Clock & Date
+    "clock": {
+        "format": "󰥔 {:%H:%M  |  %a, %b %e}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "interval": 60
+    },
+
+
+    // CPU Usage
+    "cpu": {
+        "format": "󰍛 {usage}%",
+        "tooltip": true,
+        "interval": 2
+    },
+
+    // Memory Usage
+    "memory": {
+        "format": "󰘚 {}%",
+        "tooltip": true,
+        "interval": 2
+    },
+
+    // Network Status
+    "network": {
+        "format-wifi": "󰤨 {essid}",
+        "format-ethernet": "󰈀 Ethernet",
+        "format-linked": "󰈀 (No IP)",
+        "format-disconnected": "󰤭 Disconnected",
+        "tooltip-format": "{ifname} via {gwaddr} 󰩟",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%) 󰤨",
+        "on-click": "kitty --hold bash -c 'nmcli dev wifi rescan && nmcli dev wifi list'"
+    },
+
+    // Audio Controls
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 Muted",
+        "format-icons": {
+            "headphone": "󰋋",
+            "hands-free": "󰋎",
+            "headset": "󰋎",
+            "phone": "󰏲",
+            "portable": "󰏲",
+            "car": "󰄋",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "pavucontrol"
+    },
+
+    // Battery Status
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󱐋 {capacity}%",
+        "format-plugged": "󰚥 {capacity}%",
+        "format-icons": ["󰂎", "󰁺", "󰁼", "󰁽", "󰁿", "󰂁", "󰁹"]
+    },
+
+    // System Tray
+    "tray": {
+        "icon-size": 16,
+        "spacing": 10
+    },
+
+   "backlight": {
+        "device": "intel_backlight",
+        "format": "{icon} {percent}%",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "on-scroll-up": "brightnessctl -d intel_backlight set 5%+",
+        "on-scroll-down": "brightnessctl -d intel_backlight set 5%-",
+        "on-click": "brightnessctl -d intel_backlight set 50%",
+        "on-click-right": "brightnessctl -d intel_backlight set 100%",
+        "smooth-scrolling-threshold": 1,
+        "tooltip": true,
+        "tooltip-format": "Intel Backlight: {percent}%"
+    },
+
+ // "custom/privacy": {
+ //       "format": "{}",
+ //       "return-type": "json",
+ //       "interval": 2,
+ //       "exec": "lsmod | grep -q uvcvideo && echo '{\"text\": \"󰄛 Cam Active\", \"alt\": \"unlocked\", \"tooltip\": \"Camera driver active (Unlocked)\", \"class\": \"unlocked\"}' || echo '{\"text\": \"󰄀 Secured\", \"alt\": \"locked\", \"tooltip\": \"Camera driver disabled (Secured)\", \"class\": \"locked\"}'",
+ //       "on-click": "pkexec modprobe -r uvcvideo",
+ //       "on-click-right": "pkexec modprobe uvcvideo",
+ //       "tooltip": true
+ //   }
+}

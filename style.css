@@ -1,0 +1,217 @@
+/* Base Styles */
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", "Font Awesome 6 Free", sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: transparent;
+    color: #ff0000;
+}
+
+/* Common Module Container Pill Style */
+#workspaces,
+#window,
+#custom-temps,
+#custom-fan,
+#clock,
+#pulseaudio,
+#backlight,
+#custom-privacy,
+#network,
+#cpu,
+#memory,
+#battery,
+#tray {
+    background: rgba(30, 30, 46, 0.75); /* Dark semi-transparent background */
+    border: 1px solid #ff0000;
+    border-radius: 12px;
+    padding: 2px 12px;
+    margin: 3px 0;
+}
+
+
+
+
+/* Hyprland Workspaces */
+#workspaces {
+    padding: 2px 6px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: #00f0ff;
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ff3333;
+}
+
+#workspaces button.active {
+    color: #ffffff;
+    background-color: #ff0000; /* Accent color for active workspace */
+}
+
+#workspaces button.urgent {
+    color: #ffffff;
+    background-color: #ff3333;
+}
+
+/* Window Title */
+#window {
+    color: #00f0ff;
+    font-weight: normal;
+}
+
+/* temps gauge */
+#custom-temps {
+    padding: 0 10px;
+    margin: 4px 2px;
+    border-radius: 8px;
+    background-color: rgba(30, 30, 46, 0.85);
+    color: #00f0ff;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#custom-temps.warning {
+    color: #f9e2af;
+    border: 1px solid rgba(249, 226, 175, 0.4);
+}
+
+#custom-temps.critical {
+    color: #1e1e2e;
+    background-color: #f38ba8;
+    font-weight: bold;
+}
+
+#custom-fan {
+    color: #00f0ff;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#custom-fan.power-saver,
+#custom-fan.low-power {
+    color: #04ff00;
+}
+
+#custom-fan.balanced {
+    color: #00f0ff;
+}
+
+#custom-fan.performance,
+#custom-fan.max-power {
+    color: #00f0ff;
+    border-color: #ff3333;
+}
+
+#custom-fan.custom {
+    color: #ffffff;
+    background-color: rgba(255, 0, 0, 0.35);
+}
+
+/* Center Clock */
+#clock {
+    color: #00f0ff;
+    font-weight: bold;
+}
+
+
+
+/* Modules Colors & Styling */
+#backlight {
+    color:#00f0ff;
+}
+
+#pulseaudio {
+    color: #00f0ff;
+}
+
+#pulseaudio.muted {
+    color: #990000;
+}
+
+#network {
+    color: #00f0ff;
+}
+
+#network.disconnected {
+    color: #ff3333;
+}
+
+#cpu {
+    color: #00f0ff;
+}
+
+#memory {
+    color: #00f0ff;
+}
+
+#battery {
+    color: #00f0ff;
+}
+
+#battery.charging, #battery.plugged {
+    color: #04ff00;
+}
+
+#battery.warning:not(.charging) {
+    color: #ff3333;
+}
+
+#battery.critical:not(.charging) {
+    color: #ff0000;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* Tooltip Styling */
+tooltip {
+    background: rgba(30, 30, 46, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: #00f0ff;
+    padding: 6px;
+}
+
+/* Critical Battery Animation */
+@keyframes blink {
+    to {
+        background-color: #ff0000;
+        color: #ffffff;
+    }
+}
+
+/* Privacy Toggle States */
+#custom-privacy {
+    transition: all 0.2s ease-in-out;
+}
+
+#custom-privacy.locked {
+    color: #ff0000; /* Red when secured/off */
+}
+
+#custom-privacy.unlocked {
+    color: #ff0000; /* Red when active */
+}
+
+#network {
+    min-width: 100px;
+    padding: 0 6px;
+}
+
+#network label {
+    font-feature-settings: "tnum";
+}
